@@ -14,14 +14,13 @@ app.use((req, res, next) => {
     next();
 });
 
-// Serve assets from parent directory folders
-const parentDir = path.join(__dirname, '..');
-app.use('/fonts.googleapis.com', express.static(path.join(parentDir, 'fonts.googleapis.com')));
-app.use('/fonts.gstatic.com', express.static(path.join(parentDir, 'fonts.gstatic.com')));
-app.use('/assets.emergent.sh', express.static(path.join(parentDir, 'assets.emergent.sh')));
-app.use('/us.i.posthog.com', express.static(path.join(parentDir, 'us.i.posthog.com')));
-app.use('/us-assets.i.posthog.com', express.static(path.join(parentDir, 'us-assets.i.posthog.com')));
-app.use('/static.cloudflareinsights.com', express.static(path.join(parentDir, 'static.cloudflareinsights.com')));
+// Serve locally mirrored third-party assets when present.
+app.use('/fonts.googleapis.com', express.static(path.join(__dirname, 'fonts.googleapis.com')));
+app.use('/fonts.gstatic.com', express.static(path.join(__dirname, 'fonts.gstatic.com')));
+app.use('/assets.emergent.sh', express.static(path.join(__dirname, 'assets.emergent.sh')));
+app.use('/us.i.posthog.com', express.static(path.join(__dirname, 'us.i.posthog.com')));
+app.use('/us-assets.i.posthog.com', express.static(path.join(__dirname, 'us-assets.i.posthog.com')));
+app.use('/static.cloudflareinsights.com', express.static(path.join(__dirname, 'static.cloudflareinsights.com')));
 
 // Serve root directory files (static/js/bundle.js, favicon.ico, etc.)
 app.use(express.static(__dirname));
