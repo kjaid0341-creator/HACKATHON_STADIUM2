@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 
-const fontsDir = path.join(__dirname, '../fonts.googleapis.com');
+const fontsDir = path.join(__dirname, 'fonts.googleapis.com');
 
 console.log(`Scanning directory: ${fontsDir}`);
 
 if (!fs.existsSync(fontsDir)) {
-    console.error(`Error: fonts directory does not exist at ${fontsDir}`);
-    process.exit(1);
+    fs.mkdirSync(fontsDir, { recursive: true });
+    console.log(`Created missing fonts directory: ${fontsDir}`);
 }
 
 const files = fs.readdirSync(fontsDir);
